@@ -1,0 +1,7 @@
+caso,coef_real,p_permutacion,n_perm,perm_p2.5,perm_p97.5
+"A total, 5 ciudades",0.145,0.426,1999,-0.352,0.371
+"A total, solo Barranquilla",0.611,0.121,1999,-0.74,0.795
+"A div47 (sin vehículos), 5 ciudades",0.415,0.01,1999,-0.321,0.303
+"A div47, solo Barranquilla",1.029,0.041,1999,-0.971,1.016
+"B total sin pandemia, 5 dptos",-0.06,0.868,1999,-0.584,0.624
+"B total sin pandemia, solo Atlántico",-0.029,0.9735,1999,-1.605,1.759

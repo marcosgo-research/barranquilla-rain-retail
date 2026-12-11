@@ -1,0 +1,148 @@
+[OK] sin duplicados (mensual)
+[OK] sin duplicados (trimestral)
+
+== Cobertura mensual ==
+                                                                               min      max  nunique
+encuesta      nivel_geo    ciudad              variable                                             
+EMC           departamento Antioquia           personal_ocupado_idx        2019-01  2026-09       93
+                                               ventas_nominales_idx        2019-01  2026-09       93
+                                               ventas_reales_idx           2019-01  2026-09       93
+                           Atlántico           personal_ocupado_idx        2019-01  2026-09       93
+                                               ventas_nominales_idx        2019-01  2026-09       93
+                                               ventas_reales_idx           2019-01  2026-09       93
+                           Bogotá D.C.         personal_ocupado_idx        2019-01  2026-09       93
+                                               ventas_nominales_idx        2019-01  2026-09       93
+                                               ventas_reales_idx           2019-01  2026-09       93
+                           Cundinamarca        personal_ocupado_idx        2019-01  2026-09       93
+                                               ventas_nominales_idx        2019-01  2026-09       93
+                                               ventas_reales_idx           2019-01  2026-09       93
+                           Otros departamentos personal_ocupado_idx        2019-01  2026-09       93
+                                               ventas_nominales_idx        2019-01  2026-09       93
+                                               ventas_reales_idx           2019-01  2026-09       93
+                           Santander           personal_ocupado_idx        2019-01  2026-09       93
+                                               ventas_nominales_idx        2019-01  2026-09       93
+                                               ventas_reales_idx           2019-01  2026-09       93
+                           Valle del Cauca     personal_ocupado_idx        2019-01  2026-09       93
+                                               ventas_nominales_idx        2019-01  2026-09       93
+                                               ventas_reales_idx           2019-01  2026-09       93
+EMCM          ciudad       Barranquilla        personal_ocupado_var_anual  2014-01  2019-12       72
+                                               ventas_nominales_var_anual  2014-01  2019-12       72
+                                               ventas_reales_var_anual     2014-01  2019-12       72
+                           Bogotá D.C.         personal_ocupado_var_anual  2014-01  2019-12       72
+                                               ventas_nominales_var_anual  2014-01  2019-12       72
+                                               ventas_reales_var_anual     2014-01  2019-12       72
+                           Bucaramanga         personal_ocupado_var_anual  2014-01  2019-12       72
+                                               ventas_nominales_var_anual  2014-01  2019-12       72
+                                               ventas_reales_var_anual     2014-01  2019-12       72
+                           Cali                personal_ocupado_var_anual  2014-01  2019-12       72
+                                               ventas_nominales_var_anual  2014-01  2019-12       72
+                                               ventas_reales_var_anual     2014-01  2019-12       72
+                           Medellín            personal_ocupado_var_anual  2014-01  2019-12       72
+                                               ventas_nominales_var_anual  2014-01  2019-12       72
+                                               ventas_reales_var_anual     2014-01  2019-12       72
+EMC_empalmada ciudad       Bogotá D.C.         personal_ocupado_idx        2013-01  2026-09      165
+                                               ventas_nominales_idx        2013-01  2026-09      165
+                                               ventas_reales_idx           2013-01  2026-09      165
+              nacional     Total nacional      personal_ocupado_idx        2013-01  2026-09      165
+                                               ventas_nominales_idx        2013-01  2026-09      165
+                                               ventas_reales_idx           2013-01  2026-09      165
+[OK] sin huecos de meses en ninguna serie
+[OK] sin valores vacíos
+[OK] índices positivos
+
+== Presencia de Barranquilla / Atlántico ==
+[OK] Barranquilla en EMCM mensual
+[OK] Barranquilla en EMCM trimestral
+[OK] Atlántico en EMC departamental
+
+== Base: promedio 2019 de los índices 2019=100 ==
+[OK] promedio 2019 = 100 (±0,5): rango 100.000 a 100.000
+[OK] promedio 2013 = 100 en índices trimestrales (±0,5): rango 100.000 a 100.000
+
+== EMCM: var. anual del índice trimestral vs promedio de las 3 var. mensuales (pp) ==
+                                    mean    max  count
+ciudad       variable                                 
+Barranquilla personal_ocupado_idx  0.009  0.094     24
+             ventas_nominales_idx  0.091  0.614     24
+             ventas_reales_idx     0.083  0.593     24
+Bogotá D.C.  personal_ocupado_idx  0.002  0.007     24
+             ventas_nominales_idx  0.065  0.457     24
+             ventas_reales_idx     0.062  0.396     24
+Bucaramanga  personal_ocupado_idx  0.013  0.081     24
+             ventas_nominales_idx  0.088  0.667     24
+             ventas_reales_idx     0.087  0.625     24
+Cali         personal_ocupado_idx  0.010  0.057     24
+             ventas_nominales_idx  0.066  0.236     24
+             ventas_reales_idx     0.060  0.234     24
+Medellín     personal_ocupado_idx  0.005  0.031     24
+             ventas_nominales_idx  0.087  0.300     24
+             ventas_reales_idx     0.081  0.264     24
+[OK] EMCM mensual y trimestral coherentes (dif. media < 0,5 pp): media 0.054 pp, máx 0.667 pp
+
+== Enlace Bogotá div47: var. anual EMC empalmada vs EMCM, 2014-2018 ==
+  ventas_nominales: dif. media 0.000 pp, máx 0.000 pp, n=60
+  ventas_reales: dif. media 0.000 pp, máx 0.000 pp, n=60
+  personal_ocupado: dif. media 0.000 pp, máx 0.000 pp, n=60
+
+== Revisiones: Barranquilla, var. anual real total, corte dic-2017 vs corte dic-2019 ==
+  n=48, meses con cambio > 0,05 pp: 35, dif. abs. media 0.31 pp, máx 1.45 pp (2017-10)
+  2017-12: corte 2017 -4.88 %, corte 2019 -3.47 %
+
+== 2019: perfil trimestral Barranquilla (EMCM) vs Atlántico (EMC), real, trimestre/promedio año ==
+  2019-Q1: Barranquilla 0.915  Atlántico 0.905
+  2019-Q2: Barranquilla 0.941  Atlántico 0.938
+  2019-Q3: Barranquilla 0.991  Atlántico 0.989
+  2019-Q4: Barranquilla 1.153  Atlántico 1.169
+
+== Atípicos: ventas reales total (departamento), var. anual 2020-2026 ==
+Atlántico, meses con |var. anual| > 25 %:
+fecha
+2020-04   -32.5
+2021-04    44.7
+2021-05    27.2
+2021-06    34.5
+2021-07    36.6
+2021-08    30.7
+2022-04    33.1
+2022-05    25.1
+Abril 2020 por departamento (%):
+ciudad
+Antioquia             -40.9
+Atlántico             -32.5
+Bogotá D.C.           -46.8
+Cundinamarca          -19.0
+Otros departamentos   -36.7
+Santander             -37.0
+Valle del Cauca       -38.8
+
+== Atípicos: saltos de nivel (diciembre excluido por estacionalidad) ==
+var. anual del personal ocupado total por departamento, |x| > 20 %:
+  ninguno
+Atlántico, ventas reales por actividad, var. anual media ene-sep 2026 (%):
+actividad
+alimentos_no_especializados_471_472     7.6
+autopartes_motos_4530_4541              9.9
+cultura_entretenimiento_476_4774       33.2
+farmacia_tocador_4773                   8.3
+hogar_informatica_474_475               7.9
+total_45_47                            10.6
+veh_nuevos_4511                        23.1
+vestuario_calzado_4771_4772             2.4
+
+== Movilidad ==
+[OK] sin duplicados región-día
+  Antioquia (departamento): 2020-02-15 a 2022-10-15, 974 filas, 0 días ausentes, retail vacío 0, rango retail -90 a 51
+  Atlántico (departamento): 2020-02-15 a 2022-10-15, 974 filas, 0 días ausentes, retail vacío 0, rango retail -89 a 61
+  Barranquilla (municipio): 2020-02-15 a 2022-10-15, 974 filas, 0 días ausentes, retail vacío 0, rango retail -91 a 59
+  Bogotá D.C. (departamento): 2020-02-15 a 2022-10-15, 974 filas, 0 días ausentes, retail vacío 0, rango retail -92 a 39
+  Bolívar (departamento): 2020-02-15 a 2022-10-15, 974 filas, 0 días ausentes, retail vacío 0, rango retail -93 a 53
+  Bucaramanga (municipio): 2020-02-15 a 2022-10-15, 974 filas, 0 días ausentes, retail vacío 0, rango retail -94 a 49
+  Cali (municipio): 2020-02-15 a 2022-10-15, 974 filas, 0 días ausentes, retail vacío 0, rango retail -91 a 56
+  Cartagena Province (subregion): 2020-02-15 a 2022-10-15, 974 filas, 0 días ausentes, retail vacío 0, rango retail -95 a 48
+  Colombia (nacional): 2020-02-15 a 2022-10-15, 974 filas, 0 días ausentes, retail vacío 0, rango retail -90 a 51
+  Medellín (municipio): 2020-02-15 a 2022-10-15, 974 filas, 0 días ausentes, retail vacío 0, rango retail -93 a 48
+  Santander (departamento): 2020-02-15 a 2022-10-15, 974 filas, 0 días ausentes, retail vacío 0, rango retail -90 a 61
+  Soledad (municipio): 2020-02-15 a 2022-10-15, 974 filas, 0 días ausentes, retail vacío 0, rango retail -92 a 87
+  Valle del Cauca (departamento): 2020-02-15 a 2022-10-15, 974 filas, 0 días ausentes, retail vacío 0, rango retail -89 a 55
+
+Controles fallidos: 0 

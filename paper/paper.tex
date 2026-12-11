@@ -1,0 +1,690 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english,spanish,es-tabla,es-noshorthands]{babel}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage[authoryear,round]{natbib}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup{font=small,labelfont=bf}
+\newcommand{\pp}{\,pp}
+
+\title{Incidencia de la lluvia en el comercio de Barranquilla, Colombia:\\
+evidencia mensual y diaria}
+\author{Marcos Elías Gómez Osorio\\
+\small Investigador independiente, Barranquilla, Colombia\\
+\small Ingeniería de Sistemas\\
+\small \texttt{marcoseliasgom@gmail.com}}
+\date{Diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Este estudio evalúa una premisa que circula en Barranquilla: que allí llueve poco y que ello limita las
+ventas del comercio. Según las normales climatológicas 1991--2020 del IDEAM, Barranquilla no es la más
+seca de siete ciudades colombianas en lluvia total (921\,mm al año, valor intermedio), pero sí una de las que
+tiene menos días de lluvia (61 al año, segunda tras Santa Marta), con más lluvia por día de lluvia que las
+ciudades andinas.
+En las ventas reales del comercio formal no se observa una asociación apreciable con las anomalías mensuales
+de lluvia, ni en cinco ciudades (2014--2019) ni en cinco departamentos (2020--2026); el efecto mínimo
+detectable es de 0,46 a 0,65 puntos porcentuales por desviación estándar. A escala diaria, los días de lluvia
+fuerte se asocian con 3,9 puntos menos (cerca del 5\,\%) en las visitas a comercio y
+recreación (Google, 2020--2022), sin evidencia de recuperación en la semana siguiente. Ambos resultados son
+compatibles: la caída diaria, agregada al mes, queda por debajo de lo que la encuesta mensual detecta. Los
+datos no muestran que los meses más secos se asocien con menores ventas; la asociación medible corresponde a
+los días de lluvia, en particular de lluvia fuerte.
+\end{abstract}
+
+\begin{otherlanguage}{english}
+\begin{abstract}
+\noindent A common claim in Barranquilla, Colombia, is that low rainfall limits retail sales. IDEAM
+1991--2020 station normals (as reported to WMO) show that Barranquilla is not the driest of seven Colombian
+cities in annual rainfall, but it has among the fewest rainy days and more rain per rainy day than the Andean
+cities. Monthly rainfall
+anomalies show no appreciable association with formal retail sales (minimum detectable effect of 0.46 to
+0.65 percentage points per standard deviation). Heavy-rain days are associated with a 3.9-point (about
+5\,\%) drop in retail and recreation visits, with no evidence of recovery over the following week. The
+measurable association corresponds to rainy days, heavy rain in particular.
+\end{abstract}
+\end{otherlanguage}
+
+\noindent\textbf{Palabras clave:} lluvia, comercio minorista, clima urbano, movilidad, Barranquilla.\\
+\textbf{Códigos JEL:} Q54, R11, L81.
+
+\section{Introducción}
+
+En Barranquilla llueve al menos 1\,mm en 61 días al año, la mitad que en Bogotá y un tercio que en Medellín, y entre enero y
+marzo casi no llueve. Este estudio parte de una premisa que circula en la ciudad: que allí llueve poco y que
+esa condición limita las ventas y la dinámica del comercio. La premisa tiene dos partes que conviene separar:
+una climática (la ciudad recibe menos lluvia que otras) y una económica (esa escasez reduce la actividad
+comercial). Ambas se evalúan aquí con datos públicos y verificables.
+
+La literatura internacional sugiere una relación en la dirección contraria a la segunda parte de la premisa.
+Con ventas diarias por tienda de una cadena nacional de ropa y artículos deportivos en Estados Unidos,
+\citet{rothtran2022} encuentra que el clima adverso, incluida la precipitación, tiene efectos significativos y
+persistentes sobre las ventas, aun considerando el traslado de compras a otros días o al canal en línea, y que
+la sensibilidad a la precipitación disminuye con la experiencia climática histórica. Con datos diarios de más
+de 2.000 tiendas en Inglaterra, \citet{rose2021} documentan que el clima influye en las ventas minoristas con
+intensidad variable según la temporada, la categoría de producto y la ubicación. Para América Latina,
+\citet{vanderborght2024} muestran con 630 ciudades que la lluvia extrema reduce la actividad económica urbana
+medida con luces nocturnas, y que el efecto es aproximadamente la mitad en ciudades con más del 20\,\% de su
+área cubierta por vegetación densa.
+
+El estudio sigue el enfoque de la literatura sobre clima y economía que estima asociaciones a partir de
+variaciones del clima en el tiempo dentro de una misma unidad geográfica \citep{dell2014}. Se combinan las
+normales climatológicas de estación, series de lluvia satelital validadas, las encuestas mensuales de comercio
+del DANE y datos diarios de movilidad de Google para estimar tres conjuntos de resultados: el clima comparado
+de Barranquilla, la relación entre anomalías mensuales de lluvia y ventas, y la respuesta diaria de las
+visitas al comercio a los días de lluvia.
+
+Los resultados principales son cuatro. Primero, la parte climática de la premisa se cumple solo en parte:
+Barranquilla no es la más seca en lluvia total, pero sí una de las ciudades con menos días de lluvia, y cada
+día de lluvia aporta en promedio más milímetros que en las ciudades andinas. Segundo, las anomalías mensuales de lluvia no se asocian con cambios
+apreciables en las ventas del comercio formal, con un efecto mínimo detectable de 0,46 a 0,65 puntos
+porcentuales por desviación estándar. Tercero, los días de lluvia fuerte se asocian con cerca de un 5\,\% menos
+de visitas al comercio, sin evidencia de un rebote posterior. Cuarto, los resultados diario y mensual son
+compatibles entre sí.
+
+\section{Contexto}
+
+Barranquilla tiene una temporada seca de diciembre a abril y lluvias concentradas entre mayo y noviembre. En la
+ciudad, los aguaceros intensos se asocian localmente con los \emph{arroyos}, corrientes que se forman en las
+calles y que pueden afectar la movilidad durante la lluvia y poco después. Este estudio no dispone de un
+registro sistemático de la ocurrencia de arroyos; por ello, la variable de exposición diaria es la lluvia fuerte
+reportada en el aeropuerto, y la conexión con los arroyos se trata como motivación y no como resultado.
+
+\section{Datos}
+
+La Tabla~\ref{tab:fuentes} resume las variables, fuentes y periodos.
+
+\begin{table}[!htbp]
+\centering
+\caption{Variables, fuentes y cobertura.}
+\label{tab:fuentes}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{4.0cm}}
+\toprule
+Variable & Fuente & Periodo & Uso \\
+\midrule
+Normales de lluvia por estación & IDEAM, normales climatológicas (vía OMM/NOAA NCEI) & 1991--2020 & Clima comparado \\
+Lluvia diaria por ciudad & CHIRPS v2, promedio sobre el casco urbano & 1991--2026 & Anomalías mensuales \\
+Lluvia fuerte diaria & METAR horarios de aeropuerto (IEM) & 2020--2022 & Análisis diario \\
+Lluvia diaria de estación & NOAA GHCN-Daily (aeropuertos) & 1991--2019 & Validación \\
+Temperatura, humedad, viento & Open-Meteo (reanálisis ERA5) & 1991--2026 & Canales climáticos \\
+Ventas reales, empleo & DANE, EMCM (5 ciudades) & 2014--2019 & Panel mensual A \\
+Ventas reales, empleo & DANE, EMC (5 departamentos) & 2019--2026 & Panel mensual B \\
+Visitas por categoría de lugar & Google Community Mobility Reports & 2020--2022 & Análisis diario \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Lluvia}
+
+\paragraph{Normales de estación.} El clima comparado se basa en las normales climatológicas estándar 1991--2020
+que el IDEAM reportó a la Organización Meteorológica Mundial, publicadas por la NOAA \citep{ncei2024}, para la
+estación principal de cada ciudad. Las hojas reportan 30 años con dato en cada mes, pero no documentan si la
+serie combina la estación convencional con la automática ni cómo se completaron los vacíos. Son estaciones de
+aeropuerto: la de Barranquilla está en Soledad, la de Cali en Palmira y la de Bucaramanga en Lebrija, por lo
+que no representan necesariamente el área urbana.
+
+\paragraph{Anomalías mensuales.} Para los modelos se usa CHIRPS v2 \citep{funk2015}, un producto diario de
+0,05$^{\circ}$ que combina observación satelital infrarroja con pluviómetros. Se obtuvo, mediante la API de ClimateSERV,
+el promedio diario sobre una caja que cubre el casco urbano de cada ciudad, del 1 de enero de 1991 al 30 de
+septiembre de 2026, sin días faltantes. Para cada ciudad y mes se calcula la anomalía estandarizada
+\begin{equation}\label{eq:z}
+z_{ct} = \frac{L_{ct} - \bar L_{c,m(t)}}{s_{c,m(t)}},
+\end{equation}
+donde $L_{ct}$ es la lluvia del mes $t$ en la ciudad $c$, y $\bar L_{c,m}$ y $s_{c,m}$ son la media y la
+desviación estándar de ese mes calendario en 1991--2020. En adelante, ``un mes con $z=1$'' designa un mes con
+una anomalía de lluvia de una desviación estándar por encima de su normal.
+
+\paragraph{Validación.} La Tabla~\ref{tab:validacion} compara CHIRPS con las estaciones. Para la variación
+mensual, la referencia son las estaciones GHCN-Daily de la NOAA hasta 2019, en meses con al menos 90\,\% de días
+con dato: la correlación es de 0,68 a 0,97 según la ciudad, y de 0,79 en Barranquilla. En nivel, CHIRPS se
+aparta de las normales oficiales entre $-23$\,\% y $+50$\,\%; en Barranquilla subestima la lluvia anual en un
+23\,\%. Como los modelos usan anomalías dentro de cada ciudad, un sesgo de nivel constante no afecta las
+estimaciones, pero CHIRPS no se usa para comparar niveles entre ciudades. A escala diaria CHIRPS no reproduce
+bien las estaciones (correlación de 0,17 a 0,36) y no se usa para el análisis diario.
+
+\begin{table}[!htbp]
+\centering
+\caption{CHIRPS frente a estaciones de aeropuerto. Correlación mensual con GHCN-Daily (meses con al menos 90\,\%
+de días con dato, hasta 2019). Lluvia anual 1991--2020: normal oficial de la estación y CHIRPS sobre el casco
+urbano.}
+\label{tab:validacion}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+ & \multicolumn{2}{c}{Variación mensual (GHCN)} & \multicolumn{3}{c}{Nivel anual (mm)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+Ciudad & Meses & Correlación & Normal IDEAM & CHIRPS & Diferencia \\
+\midrule
+Barranquilla & 65 & 0,79 & 921 & 710 & $-23$\,\% \\
+Cartagena & 55 & 0,75 & 1.074 & 958 & $-11$\,\% \\
+Santa Marta & 9 & 0,68 & 562 & 820 & +46\,\% \\
+Bogotá & 156 & 0,87 & 877 & 794 & $-9$\,\% \\
+Medellín & 14 & 0,97 & 1.758 & 1.984 & +13\,\% \\
+Cali & 123 & 0,77 & 876$^{a}$ & 1.316 & +50\,\% \\
+Bucaramanga & 55 & 0,74 & 1.181$^{a}$ & 1.034 & $-12$\,\% \\
+\bottomrule
+\end{tabular}\\[2pt]
+\parbox{0.85\linewidth}{\footnotesize $^{a}$ Estaciones fuera de la ciudad (Palmira y Lebrija); parte de la
+diferencia corresponde a la distancia. Las correlaciones de Santa Marta (9 meses) y Medellín (14) son poco
+informativas.}
+\end{table}
+
+\paragraph{Fuentes descartadas.} La telemetría automática del IDEAM publicada en datos.gov.co para la estación del
+aeropuerto Ernesto Cortissoz contiene valores inverosímiles (por ejemplo, 150.908\,mm acumulados en 2018); son datos crudos sin validar de
+la misma estación cuya normal oficial sí se usa. Los
+reanálisis ERA5 y NASA POWER producen totales anuales poco plausibles para estas ciudades. La estación GHCN de
+Barranquilla registra solo ceros desde 2020, aunque los reportes horarios del mismo aeropuerto indican lluvia
+esos días, y en los siete años de 1991--2019 con al menos 85\,\% de días con dato acumula en promedio 695\,mm,
+el 75\,\% de la normal oficial; por eso se usa solo para validar
+la variación mensual y diaria hasta 2019.
+
+\paragraph{Lluvia fuerte diaria.} Para el análisis diario se construyó una serie con los reportes METAR horarios
+del aeropuerto Ernesto Cortissoz (SKBQ, ubicado en Soledad), obtenidos del Iowa Environmental Mesonet, con
+cobertura completa en el 99,7\,\% de los días entre enero de 2020 y octubre de 2022. Los METAR colombianos no
+reportan milímetros, sino el tipo e intensidad de la precipitación. Se define como \emph{día de lluvia fuerte}
+aquel con algún reporte de lluvia o llovizna fuerte, o de tormenta con lluvia moderada o fuerte; las tormentas
+con lluvia ligera no cuentan. Para validar la serie se comparó con la estación GHCN en 2016--2019, con un día de
+desfase porque GHCN asigna la lluvia al día en que termina la acumulación (a las 7 de la mañana); sin ese ajuste
+la concordancia cae al 54\,\%. Con él, el 95,8\,\% de los días con al menos 10\,mm aparecen como lluviosos en
+METAR, el 96,8\,\% de los días secos en METAR tienen 0\,mm en la estación, y un día de lluvia fuerte corresponde
+a una mediana de 9,9\,mm. La misma serie se construyó para los aeropuertos de Bogotá, Cali, Bucaramanga y
+Medellín (Rionegro).
+
+\subsection{Comercio y movilidad}
+
+Las ventas provienen de dos encuestas del DANE que no son empalmables entre sí:
+\begin{itemize}
+\item \textbf{EMCM (2014--2019):} variación anual mensual de las ventas reales del comercio minorista para cinco
+ciudades (Barranquilla, Bogotá, Medellín, Cali y Bucaramanga), en total y sin vehículos ni combustibles
+(división 47).
+\item \textbf{EMC (desde 2019):} índices mensuales por departamento (Atlántico, Bogotá, Antioquia, Valle del Cauca
+y Santander), en total y por siete grupos de actividad. Incluye ventas al por mayor de las empresas comerciales y
+cubre solo empresas con diez o más empleados o ingresos altos. Como el análisis usa la variación anual, la
+primera observación es enero de 2020.
+\end{itemize}
+No existe una serie mensual oficial de ventas para la ciudad de Barranquilla después de 2019. Para 2020--2026 se
+usa el departamento del Atlántico como aproximación, lo que no equivale a la ciudad, y las ventas de cada
+departamento se cruzan con la lluvia de su capital. Ninguna de las dos encuestas cubre el comercio pequeño ni el
+informal. La Tabla~\ref{tab:descriptivos} del apéndice presenta estadísticas descriptivas.
+
+Las visitas diarias provienen de los informes de movilidad comunitaria de Google (15 de febrero de 2020 a 15 de
+octubre de 2022) para el municipio de Barranquilla y las demás ciudades. Miden el cambio porcentual de visitas
+frente a una línea base de enero y febrero de 2020, por categoría de lugar; la categoría residencial mide el
+tiempo de permanencia en el hogar. Estos datos miden visitas, no ventas.
+
+\section{El clima comparado de Barranquilla}
+
+La Tabla~\ref{tab:clima} y la Figura~\ref{fig:clima} resumen las normales 1991--2020. En lluvia total,
+Barranquilla recibe 921\,mm al año, una cifra intermedia: más que Santa Marta (562\,mm), el aeropuerto de Cali
+(876\,mm) y Bogotá (877\,mm), y menos que Cartagena (1.074\,mm), Bucaramanga (1.181\,mm) y Medellín
+(1.758\,mm). Las diferencias con Cali y Bogotá son de unos 45\,mm (cerca del 5\,\%), pequeñas para una
+comparación con una estación por ciudad; el orden entre estas tres no es concluyente, y la estación de El Dorado
+está en la zona más seca de la sabana de Bogotá.
+
+La diferencia está en la frecuencia de la lluvia, rasgo que Barranquilla comparte con las otras dos ciudades del
+Caribe. Llueve al menos 1\,mm en 61 días al año, frente a 50 en Santa Marta y 70 en Cartagena, y la mitad que
+en Bogotá (120) o Bucaramanga (122).
+Entre enero y marzo cae menos de 2\,mm por mes, en menos de medio día de lluvia mensual. Así, cada día de
+lluvia aporta en promedio 15,1\,mm, el segundo valor más alto, casi igual al de Cartagena (15,3\,mm), frente a
+7,3\,mm en Bogotá y 10,1\,mm en Medellín. La lluvia se concentra entre mayo y noviembre, con máximos en septiembre (174\,mm) y
+octubre (159\,mm).
+
+La parte climática de la premisa se cumple, por tanto, solo en la frecuencia: en Barranquilla llueve pocos días y
+cada día de lluvia aporta en promedio más lluvia que en las ciudades andinas, aunque el total anual no es el
+menor del grupo. Las normales no informan la distribución diaria, por lo que este promedio no mide la intensidad
+de los aguaceros. La comparación se basa en una estación por ciudad, ubicada en el aeropuerto.
+
+\begin{figure}[!htbp]
+\centering
+\begin{subfigure}[t]{0.49\linewidth}
+\includegraphics[width=\linewidth]{figs/clima_anual.pdf}
+\caption{Lluvia anual y días con lluvia}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\linewidth}
+\includegraphics[width=\linewidth]{figs/ciclo_mensual.pdf}
+\caption{Ciclo anual}
+\end{subfigure}
+\caption{Clima de siete ciudades colombianas, normales 1991--2020 de la estación principal (IDEAM). (a) Lluvia media
+anual (barras), valor de CHIRPS sobre el casco urbano (marcador) y días al año con al menos 1\,mm. (b) Lluvia
+media por mes; Barranquilla resaltada.}
+\label{fig:clima}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Normales climatológicas 1991--2020 de la estación principal de cada ciudad (IDEAM). mm/día: lluvia anual
+dividida por los días con al menos 1\,mm.}
+\label{tab:clima}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Ciudad & Estación (aeropuerto) & mm/año & Días $\geq$1\,mm & mm/día & Meses $<$30\,mm \\
+\midrule
+Santa Marta & Simón Bolívar & 562 & 50 & 11,2 & 5 \\
+Cali & A. Bonilla Aragón (Palmira) & 876 & 98 & 9,0 & 1 \\
+Bogotá & El Dorado (CATAM) & 877 & 120 & 7,3 & 0 \\
+\textbf{Barranquilla} & \textbf{E. Cortissoz (Soledad)} & \textbf{921} & \textbf{61} & \textbf{15,1} & \textbf{4} \\
+Cartagena & Rafael Núñez & 1.074 & 70 & 15,3 & 4 \\
+Bucaramanga & Palonegro (Lebrija) & 1.181 & 122 & 9,7 & 0 \\
+Medellín & Olaya Herrera & 1.758 & 173 & 10,1 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Lluvia y ventas mensuales}
+
+\subsection{Especificación}
+
+El diseño general (panel con efectos fijos de unidad y de mes) se definió en el plan de investigación antes de
+estimar; los detalles de implementación se fijaron al construir los datos y no están prerregistrados. La
+especificación principal es
+\begin{equation}\label{eq:mensual}
+g_{ct} = \beta_1 z_{ct} + \beta_2 z_{c,t-12} + \alpha_c + \tau_t + \varepsilon_{ct},
+\end{equation}
+donde $g_{ct}$ es la variación anual (\%) de las ventas reales de la unidad $c$ en el mes $t$ y $z_{ct}$ es la
+anomalía de lluvia de la ecuación~\eqref{eq:z}. Como la variación anual compara el mes $t$ con el mismo mes del
+año anterior, la lluvia de ese mes base puede influir en $g_{ct}$; el término $z_{c,t-12}$ la controla, y
+$\beta_1$ mide la asociación entre la lluvia del mes corriente y el crecimiento, manteniendo constante la lluvia
+del mes base. Los efectos fijos de mes ($\tau_t$) absorben lo que afecta a todas las unidades a la vez, como la
+economía nacional o la pandemia, de modo que $\beta_1$ se estima con lo que ocurre en una unidad frente a las
+demás en el mismo mes. Los coeficientes se interpretan como asociaciones condicionales. Los errores se agrupan
+por mes. Se estima también una versión solo para Barranquilla (o Atlántico), con el crecimiento promedio de las
+demás unidades como control, efectos de mes calendario y errores robustos a autocorrelación con 12 rezagos y
+corrección de muestra pequeña.
+
+\subsection{Resultados}
+
+La Tabla~\ref{tab:mensual} y la Figura~\ref{fig:mensual} presentan los resultados. En ninguna de las dos muestras
+la lluvia del mes se asocia con cambios apreciables en las ventas. Un mes con $z=1$ se asocia con +0,15\pp\ de
+crecimiento anual en 2014--2019 (IC 95\,\%: $-0{,}31$ a $0{,}60$) y con $-0{,}06$\pp\ en 2020--2026 sin pandemia
+(IC: $-0{,}45$ a $0{,}33$). Como referencia, la desviación estándar del crecimiento anual de las ventas es de 3,5
+a 5,9\pp\ por ciudad en 2014--2019 y de 9,0 a 13,7\pp\ por departamento en 2020--2026. El efecto mínimo
+detectable, con 80\,\% de potencia y 5\,\% de significancia, es de 0,55 a 0,65\pp\ por desviación estándar con
+errores agrupados por mes, y de 0,46 (panel A) y 0,64\pp\ (panel B) con errores de Driscoll-Kraay. El diseño
+tiene potencia frente a efectos de ese tamaño o mayores, pero no permite distinguir con precisión efectos menores
+de cero.
+
+\begin{table}[!htbp]
+\centering
+\caption{Asociación entre una anomalía de lluvia de $+1$ desviación estándar y el crecimiento anual de las ventas
+reales (puntos porcentuales). Ecuación~\eqref{eq:mensual} con efectos fijos de unidad y de mes y errores agrupados
+por mes; filas de Barranquilla y Atlántico: modelo de una unidad con errores robustos a autocorrelación. EMD:
+efecto mínimo detectable (80\,\% de potencia, 5\,\% de significancia). n.a.: no aplica.}
+\label{tab:mensual}
+\small
+\begin{tabular}{lrcrr}
+\toprule
+Muestra y variable & Coef. & IC 95\,\% & $N$ & EMD \\
+\midrule
+\multicolumn{5}{l}{\emph{A. Cinco ciudades, EMCM, 2014--2019}}\\
+Ventas totales & 0,15 & [$-0{,}31$; 0,60] & 360 & 0,65 \\
+Ventas sin vehículos (div. 47) & 0,42 & [0,10; 0,73] & 360 & 0,44 \\
+Personal ocupado & 0,05 & [$-0{,}28$; 0,38] & 360 & 0,47 \\
+\midrule
+\multicolumn{5}{l}{\emph{B. Cinco departamentos, EMC, 2020--2026}}\\
+Ventas totales, sin pandemia & $-0{,}06$ & [$-0{,}45$; 0,33] & 295 & 0,55 \\
+Ventas totales, con pandemia & $-0{,}25$ & [$-0{,}64$; 0,15] & 405 & 0,57 \\
+Personal ocupado, sin pandemia & $-0{,}01$ & [$-0{,}27$; 0,25] & 295 & 0,37 \\
+\midrule
+\multicolumn{5}{l}{\emph{Solo Barranquilla (2014--2019) o Atlántico (2020--2026)}}\\
+Ventas totales, Barranquilla & 0,61 & [$-0{,}02$; 1,24] & 72 & n.a. \\
+Ventas totales, Atlántico, sin pandemia & $-0{,}03$ & [$-0{,}58$; 0,52] & 59 & n.a. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/mensual_coeficientes.pdf}
+\caption{Asociación entre una anomalía mensual de lluvia de $+1$ desviación estándar y el crecimiento anual de las
+ventas reales, por muestra y tipo de comercio (ecuación~\eqref{eq:mensual}). Puntos: estimación; barras: IC
+95\,\% sin corregir por pruebas múltiples. Ningún coeficiente sobrevive a la corrección de Benjamini-Hochberg
+($q<0{,}10$).}
+\label{fig:mensual}
+\end{figure}
+
+\paragraph{Sensibilidad.} Los resultados no cambian al separar los meses muy secos ($z<-1$) de los muy lluviosos
+($z>1$), al usar el número de días con al menos 30\,mm, al incluir la lluvia del mes anterior ni al desagregar por
+los siete grupos de actividad de la EMC. De 45 coeficientes de interés, tres tienen $p<0{,}05$, cuando por azar se
+esperarían unos dos, y ninguno sobrevive a la corrección de Benjamini-Hochberg ($q<0{,}10$). Con solo cinco
+unidades geográficas, la inferencia agrupada por mes puede subestimar la dependencia dentro de cada unidad; por
+ello se calcularon un \emph{bootstrap} salvaje de conglomerados por unidad (pesos de Webb, hipótesis nula impuesta,
+9.999 repeticiones) y errores de Driscoll-Kraay. Para las ventas totales, los valores $p$ son 0,27 y 0,37 en
+2014--2019 y 0,68 y 0,79 en 2020--2026. Omitir $z_{c,t-12}$ deja los coeficientes prácticamente iguales, y excluir
+una unidad a la vez produce coeficientes entre 0,04 y 0,22 en 2014--2019 y entre $-0{,}19$ y 0,12 en 2020--2026,
+ninguno significativo. Como placebo, la lluvia del mes siguiente tiene un coeficiente de +0,37\pp\ ($p=0{,}054$)
+en 2014--2019 y de +0,11\pp\ ($p=0{,}64$) en 2020--2026.
+
+La anomalía estandarizada toma valores extremos en meses casi secos: en Barranquilla, 9,9\,mm en febrero de 2026
+equivalen a $z=12{,}9$. Al acotar $z$ y $z_{c,t-12}$ a $\pm3$, los coeficientes son 0,15 y $-0{,}04$, y el efecto
+mínimo detectable del panel B sube a 0,87\pp. En sentido inverso, en los meses secos de Barranquilla $z$ no puede
+ser inferior a $-0{,}8$, de modo que el contraste de meses muy secos no cubre esa temporada.
+
+\subsection{Una asociación positiva no robusta}
+
+La única asociación que merece atención está en el comercio sin vehículos (división 47) en 2014--2019: los meses
+más lluviosos que lo normal registraron algo más de ventas, en la dirección de la premisa. En el panel de cinco
+ciudades, el coeficiente de 0,42\pp\ es significativo con errores de Driscoll-Kraay ($p=0{,}02$) y en una prueba
+de permutación que asigna a cada ciudad la lluvia de otros años ($p=0{,}010$; 1.999 permutaciones), y se mantiene
+con otras medidas de anomalía. No es significativo con el \emph{bootstrap} salvaje por unidad ($p=0{,}13$), se
+reduce a 0,24\pp\ ($p=0{,}18$) al excluir Barranquilla y no sobrevive al ajuste por pruebas múltiples ($q=0{,}41$).
+El placebo con la lluvia del mes siguiente tiene un tamaño similar (+0,37\pp), lo que indica que esta asociación
+puede reflejar factores distintos de la lluvia del mes.
+
+La Figura~\ref{fig:robustez} examina el caso de Barranquilla. El coeficiente es de +1,03\pp\ (IC: 0,05 a 2,01;
+$p=0{,}040$) y se mantiene con controles de temperatura máxima, humedad y viento (+1,47\pp) y de Semana Santa y
+Carnaval, aun excluyendo marzo de 2017, el mes más influyente (+0,77\pp; $p=0{,}031$). Sin embargo, se reduce a
++0,38\pp\ ($p=0{,}55$) sin los años 2015--2016, que coinciden con El Niño y con la caída de los precios del
+petróleo, a +0,32\pp\ ($p=0{,}36$) sin 2017, y no aparece en la temporada seca ($p=0{,}22$). En el total con
+vehículos, la asociación de Barranquilla es de +0,61\pp\ ($p=0{,}059$), se debilita al controlar los festivos
+(+0,52\pp; $p=0{,}094$) y desaparece al excluir además marzo de 2017 (+0,24\pp; $p=0{,}36$). En el Atlántico en
+2020--2026 no se observa.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/barranquilla_robustez.pdf}
+\caption{Barranquilla, comercio sin vehículos (división 47), 2014--2019: sensibilidad de la asociación con la
+lluvia mensual a distintas muestras y controles. Modelo de una unidad con errores robustos a autocorrelación
+(12 rezagos en meses de calendario, corrección de muestra pequeña). Barras: IC 95\,\%.}
+\label{fig:robustez}
+\end{figure}
+
+\paragraph{Canales climáticos.} En Barranquilla, la anomalía de lluvia del mes prácticamente no se relaciona con
+la de temperatura máxima (correlación $-0{,}03$ en 1991--2026); sí con la humedad (+0,34) y, negativamente, con el
+viento ($-0{,}22$). El coeficiente de la temperatura cambia de signo entre periodos (+0,47\pp\ en 2014--2019 y
+entre $-0{,}58$ y $-1{,}07$\pp\ en 2020--2026), por lo que no se interpreta como un canal estable. El reanálisis
+subestima la temperatura máxima de Barranquilla en 4,7\,$^{\circ}$C, aunque sus anomalías siguen a las de la estación
+(correlación 0,61).
+
+\section{Los días de lluvia fuerte}
+
+\subsection{Especificación}
+
+Para el análisis diario se estima un modelo de estudio de evento sobre las visitas a comercio y recreación en
+Barranquilla:
+\begin{equation}\label{eq:diario}
+y_t = \beta H_t + \sum_{k=1}^{7}\gamma_k H_{t-k} + \sum_{k=1}^{3}\delta_k H_{t+k}
+ + \mu_{\text{día de semana}} + \lambda_{\text{semana}} + \phi\,\text{festivo}_t + e_t,
+\end{equation}
+donde $y_t$ es el cambio porcentual de visitas frente a la línea base y $H_t$ indica un día de lluvia fuerte en
+el aeropuerto. Los efectos fijos de semana absorben las fases de restricción por la pandemia; los festivos
+incluyen los días de Carnaval; los errores son de Newey-West con siete rezagos. El acumulado $\beta+\sum\gamma_k$
+indica si la caída se compensa en la semana siguiente (acumulado cercano a cero) o persiste. Los adelantos
+$\delta_k$ funcionan como placebo.
+
+\subsection{Resultados}
+
+Hubo 38 días de lluvia fuerte en 2020, 40 en 2021 y 53 entre enero y octubre de 2022, un año de La Niña; unos 46
+por año en promedio, concentrados en junio y de agosto a octubre. La muestra de estimación incluye 124 de ellos.
+La cifra es alta frente a los 61 días con al menos 1\,mm de la normal: 2020--2022 fueron años de La Niña, más
+lluviosos que lo normal en el Caribe colombiano, y la definición METAR incluye tormentas con lluvia moderada, que
+pueden dejar menos de 1\,mm en el pluviómetro.
+La Figura~\ref{fig:evento} y la Tabla~\ref{tab:diario} resumen los resultados. El día de lluvia fuerte, las
+visitas a comercio y recreación son 3,9 puntos menores respecto a la línea base (IC 95\,\%: $-5{,}8$ a $-2{,}1$;
+$N=955$). Como en el periodo las visitas estaban en promedio 16\,\% por debajo de la línea base, la diferencia
+equivale a cerca de un 5\,\% menos de visitas ese día. Excluyendo 2020 la diferencia es de 5,0 puntos.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/evento_diario.pdf}
+\caption{Barranquilla, 15-feb-2020 a 15-oct-2022: visitas a comercio y recreación alrededor de un día de lluvia
+fuerte en el aeropuerto (ecuación~\eqref{eq:diario}). Días $-3$ a $-1$: placebo. Barras: IC 95\,\% con errores
+de Newey-West.}
+\label{fig:evento}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Diferencia asociada a un día de lluvia fuerte en la movilidad (puntos de la línea base de Google),
+Barranquilla, 15-feb-2020 a 15-oct-2022. Diferencia del mismo día, salvo la fila del acumulado. $q$: valor
+ajustado por Benjamini-Hochberg en la familia de 15 contrastes diarios (las 11 filas del mismo día y las 4
+comparaciones entre ciudades).}
+\label{tab:diario}
+\small
+\begin{tabular}{lrcr}
+\toprule
+Variante & Coef. & IC 95\,\% & $q$ \\
+\midrule
+Comercio y recreación (principal) & $-3{,}94$ & [$-5{,}82$; $-2{,}06$] & $<$0,001 \\
+\quad Acumulado días 0 a 7 & $-8{,}18$ & [$-20{,}34$; 3,97] & n.a. \\
+\quad Sin 2020 & $-5{,}00$ & [$-7{,}48$; $-2{,}53$] & $<$0,001 \\
+\quad Solo lluvia intensa & $-4{,}11$ & [$-6{,}86$; $-1{,}37$] & 0,006 \\
+\quad Por hora de lluvia & $-0{,}94$ & [$-1{,}21$; $-0{,}67$] & $<$0,001 \\
+Supermercados y farmacias & $-4{,}61$ & [$-7{,}15$; $-2{,}06$] & 0,001 \\
+Estaciones de transporte & $-3{,}95$ & [$-7{,}79$; $-0{,}11$] & 0,065 \\
+Parques & $-6{,}75$ & [$-8{,}79$; $-4{,}71$] & $<$0,001 \\
+Lugares de trabajo & $-1{,}68$ & [$-4{,}05$; 0,70] & 0,191 \\
+Residencial (tiempo en el hogar) & $+0{,}51$ & [0,08; 0,93] & 0,033 \\
+Soledad, comercio y recreación & $-6{,}06$ & [$-8{,}73$; $-3{,}38$] & $<$0,001 \\
+Atlántico, comercio y recreación & $-4{,}26$ & [$-6{,}22$; $-2{,}30$] & $<$0,001 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Placebo y episodios.} La prueba de placebo no se supera del todo: el día anterior a uno de lluvia fuerte
+las visitas ya son 2,2 puntos menores (IC: $-4{,}1$ a $-0{,}3$), y la prueba conjunta de los tres adelantos da
+$p=0{,}02$. Los días de lluvia fuerte suelen formar parte de episodios lluviosos: el 35\,\% de los días anteriores
+tiene lluvia en la noche, frente al 15\,\% en general. Como análisis posterior, se restringió la exposición a los 47
+días de lluvia fuerte precedidos por un día sin lluvia de ninguna intensidad en el aeropuerto (\emph{aguaceros
+aislados}). La diferencia del mismo día es entonces de $-4{,}8$ puntos (IC: $-7{,}8$ a $-1{,}8$). El coeficiente del
+día anterior es de $-1{,}9$ ($p=0{,}28$), o de $-2{,}7$ ($p=0{,}12$) si se controlan además los demás días de lluvia
+fuerte, y la prueba conjunta de adelantos da $p=0{,}57$ y $p=0{,}24$, respectivamente. El día anterior conserva así
+una caída de magnitud similar aunque no significativa, que podría reflejar pronósticos, lluvia en otros sectores
+de la ciudad o azar.
+
+Al definir episodios como secuencias de días lluviosos con al menos un día de lluvia fuerte (81 episodios, mediana
+de dos días), la diferencia es mayor en el primer día ($-4{,}2$ puntos; IC: $-7{,}0$ a $-1{,}4$) que en los
+siguientes ($-2{,}6$; IC: $-5{,}4$ a $+0{,}2$), aunque la distancia entre ambos no es significativa ($p=0{,}09$). Los
+días con lluvia fuera de episodios de lluvia fuerte también registran menos visitas ($-3{,}0$; $p=0{,}02$), de modo
+que la asociación no es exclusiva de la lluvia fuerte.
+
+\paragraph{Recuperación.} Ninguno de los siete días siguientes muestra un aumento significativo de las visitas; el
+día +6 presenta una diferencia negativa ($-2{,}4$; IC: $-4{,}0$ a $-0{,}8$) sin explicación evidente. El acumulado de
+los días 0 a 7 es de $-8{,}2$ puntos (IC: $-20{,}3$ a $+4{,}0$), y la suma de los días +1 a +7 es de $-4{,}2$
+($p=0{,}46$). Expresada como fracción recuperada de la caída inicial, la estimación puntual es negativa ($-1{,}1$),
+pero su intervalo de Fieller ($-3{,}8$ a $+2{,}4$) incluye tanto la ausencia de recuperación como la recuperación
+completa. Solo con efectos fijos de mes en lugar de semana se rechaza la recuperación completa ($p=0{,}008$),
+especificación que controla con menos detalle los cambios semanales de las restricciones por la pandemia. No se
+observa evidencia de recuperación, pero los datos no permiten afirmar con precisión que la caída sea permanente.
+
+\paragraph{Otras categorías y ciudades.} Las visitas a supermercados y farmacias y a parques también son menores, y
+la permanencia en el hogar aumenta levemente (Figura~\ref{fig:categorias}). Estos resultados, así como los de Soledad
+y el Atlántico, se mantienen tras la corrección por pruebas múltiples (Tabla~\ref{tab:diario}); el de estaciones de
+transporte queda en el límite ($q=0{,}065$). En la comparación entre ciudades (Figura~\ref{fig:ciudades}),
+Barranquilla presenta la mayor caída con la misma definición de lluvia ($-3{,}9$ frente a $-2{,}4$ en Bogotá, $-2{,}3$
+en Medellín con la lluvia de Rionegro, $-1{,}2$ en Cali y $-0{,}7$ en Bucaramanga), pero ninguna diferencia es
+estadísticamente significativa ($q$ entre 0,19 y 0,32). Las comparaciones suponen independencia entre los modelos
+de cada ciudad. Con la definición de lluvia intensa, Bogotá muestra una caída similar a la de Barranquilla ($-4{,}6$
+frente a $-4{,}1$). Los datos no muestran que Barranquilla sea más sensible a la lluvia que otras ciudades.
+
+\begin{figure}[!htbp]
+\centering
+\begin{subfigure}[t]{0.49\linewidth}
+\includegraphics[width=\linewidth]{figs/movilidad_categorias.pdf}
+\caption{Barranquilla, por categoría}
+\label{fig:categorias}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\linewidth}
+\includegraphics[width=\linewidth]{figs/ciudades_diario.pdf}
+\caption{Comercio y recreación, por ciudad}
+\label{fig:ciudades}
+\end{subfigure}
+\caption{Diferencia asociada a un día de lluvia fuerte en el aeropuerto de cada ciudad en la movilidad (puntos de la
+línea base de Google), 2020--2022, con IC 95\,\%. Todas las categorías miden visitas, excepto la residencial, que
+mide el tiempo de permanencia en el hogar.}
+\end{figure}
+
+\section{Discusión}
+
+\paragraph{Compatibilidad de los resultados.} La menor afluencia en días de lluvia fuerte y la ausencia de
+asociación entre lluvia mensual y ventas no son contradictorias. En Barranquilla, un mes con $z=1$ registra en
+promedio unos 2 días adicionales de lluvia fuerte en METAR (1,3 al descontar la estacionalidad; correlación 0,58;
+enero de 2020 a octubre de 2022). Con una reducción de 3,9 puntos sobre un nivel medio de 84 (cerca del 4,7\,\%) en
+cada uno de esos días, la reducción equivale a entre $1{,}3\times4{,}7/30\approx0{,}2$ y $2\times4{,}7/30\approx0{,}3$\,\%
+de las visitas del mes, bajo el supuesto de que el resto de los días no cambia y de que las visitas se trasladan a
+ventas en la misma proporción. Esa magnitud está por debajo del efecto mínimo detectable de la encuesta mensual.
+En el año, los cerca de 46 días de lluvia fuerte suman alrededor de $46\times4{,}7/365\approx0{,}6$\,\% de las
+visitas. Ambas cifras describen visitas, no ventas.
+
+\paragraph{La premisa.} La parte climática de la premisa se cumple solo en la frecuencia: en Barranquilla llueve
+pocos días, aunque el total anual es intermedio. La parte económica no encuentra respaldo en estos datos: los meses
+más secos que lo normal no se asocian con menores ventas, y la única asociación en esa dirección no es robusta. La
+asociación medible corresponde a los días de lluvia, en línea con la literatura internacional
+\citep{rothtran2022,vanderborght2024}. Con pocos días de lluvia al año, la exposición del comercio se concentra en un
+número reducido de jornadas. Con datos de una sola ciudad no es posible evaluar si el
+clima, como rasgo permanente, influye en el nivel de desarrollo comercial de largo plazo, pues coincide con muchos
+otros rasgos (historia, estructura productiva, puerto, ingreso).
+
+\paragraph{Limitaciones.} Las encuestas del DANE cubren solo empresas grandes. No hay ventas mensuales por ciudad
+después de 2019; el Atlántico no equivale a Barranquilla, y las ventas departamentales se cruzan con la lluvia de
+la capital. Con cinco unidades por panel la inferencia es limitada, aunque los resultados se mantienen con métodos
+para pocos conglomerados. La movilidad de Google mide visitas, no ventas, y no capta el gasto por visita, las
+compras a domicilio ni el comercio en línea; su periodo coincide con la pandemia, cuando la movilidad respondió
+tanto a las políticas de restricción como al clima \citep{wu2021}. La lluvia diaria se mide en el aeropuerto,
+ubicado en Soledad, y no captura aguaceros localizados en otros sectores. Las normales comparan una estación por
+ciudad. No existe un registro público de días de arroyo que permita validar directamente la variable de lluvia
+fuerte. Varios análisis de sensibilidad se añadieron después de observar los resultados y se identifican como
+tales (Apéndice~\ref{app:registro}).
+
+\section{Implicaciones}
+
+Los resultados sugieren las siguientes líneas de gestión. Ninguna fue evaluada en este estudio y deben entenderse
+como hipótesis para comerciantes, gremios y autoridades:
+\begin{enumerate}
+\item \textbf{Priorizar los días de lluvia.} La asociación medible con la afluencia se concentra en unos 46 días al
+año de lluvia fuerte, sobre todo en junio y de agosto a octubre, y no en los meses secos.
+\item \textbf{Planificación por temporada.} El calendario de lluvias y los pronósticos diarios pueden orientar
+inventarios perecederos, turnos y promociones.
+\item \textbf{Canales sin desplazamiento.} La venta a domicilio y en línea podría compensar parte de la menor
+afluencia en esos días; los datos utilizados no miden estos canales.
+\item \textbf{Alertas tempranas.} Un sistema de alerta de arroyos por sectores podría orientar la respuesta de
+comerciantes y compradores; este estudio no mide su efecto.
+\item \textbf{Drenaje y vegetación urbana.} En ciudades latinoamericanas, una mayor cobertura vegetal se asocia con
+un impacto económico de la lluvia extrema cercano a la mitad \citep{vanderborght2024}, medido con luces nocturnas
+y no con ventas.
+\item \textbf{Soledad y el comercio pequeño.} En Soledad, donde se mide la lluvia, la caída estimada es mayor
+($-6{,}1$ frente a $-3{,}9$), diferencia que no se contrastó y que puede reflejar una medición más precisa de la
+lluvia local. El comercio pequeño e informal no está cubierto por las estadísticas oficiales usadas aquí.
+\end{enumerate}
+
+\section{Conclusión}
+
+En Barranquilla llueve pocos días al año, aunque el total anual no es el menor de las siete ciudades comparadas.
+Con los datos públicos disponibles, los meses más secos que lo normal no se asocian con un menor desempeño del
+comercio formal, con un efecto mínimo detectable de 0,46 a 0,65 puntos porcentuales por desviación estándar. La
+asociación medible corresponde a los días de lluvia, en particular de lluvia fuerte, en los que las visitas al
+comercio son cerca de un 5\,\% menores, sin evidencia de recuperación en la semana siguiente. El paso siguiente
+es medir esa asociación con transacciones diarias por sector y barrio y con un registro sistemático de arroyos.
+
+\section*{Disponibilidad de datos y código}
+Todos los datos usados son públicos. El código de descarga, limpieza y estimación, los datos procesados de lluvia
+y temperatura (sujetos a los términos de cada fuente) y las tablas de resultados se depositan en Zenodo junto con
+este documento: \url{https://doi.org/10.5281/zenodo.25016657}. Las series del DANE y los informes de movilidad de Google
+no se redistribuyen; se obtienen de sus fuentes con los scripts de descarga incluidos.
+
+\section*{Agradecimientos}
+Los análisis de este trabajo se ejecutaron y registraron con OpenResearch~\citep{openresearch}, con asistencia de
+modelos de lenguaje para la programación, la revisión y la redacción. El autor es responsable del contenido.
+
+\begin{thebibliography}{9}
+\bibitem[alphaXiv(2026)]{openresearch} alphaXiv (2026). OpenResearch: The local-first harness and workspace for
+  research agents. \url{https://github.com/alphaXiv/OpenResearch}
+\bibitem[Dell et~al.(2014)]{dell2014} Dell, M., Jones, B.~F. y Olken, B.~A. (2014). What do we learn from the
+  weather? The new climate-economy literature. \emph{Journal of Economic Literature}, 52(3), 740--798.
+  \url{https://doi.org/10.1257/jel.52.3.740}
+\bibitem[Funk et~al.(2015)]{funk2015} Funk, C., Peterson, P., Landsfeld, M., Pedreros, D., Verdin, J., Shukla, S.,
+  Husak, G., Rowland, J., Harrison, L., Hoell, A. y Michaelsen, J. (2015). The climate hazards infrared
+  precipitation with stations: A new environmental record for monitoring extremes. \emph{Scientific Data}, 2,
+  150066. \url{https://doi.org/10.1038/sdata.2015.66}
+\bibitem[NOAA NCEI(2024)]{ncei2024} NOAA National Centers for Environmental Information (2024). WMO
+  Climatological Standard Normals for 1991--2020. NCEI Accession 0253808, versión 4.4.
+  \url{https://www.ncei.noaa.gov/products/wmo-climate-normals}
+\bibitem[Rose y Dolega(2022)]{rose2021} Rose, N. y Dolega, L. (2022). It's the weather: Quantifying the impact of
+  weather on retail sales. \emph{Applied Spatial Analysis and Policy}, 15(1), 189--214.
+  \url{https://doi.org/10.1007/s12061-021-09397-0}
+\bibitem[Roth~Tran(2022)]{rothtran2022} Roth Tran, B. (2022). Sellin' in the rain: Weather, climate, and retail
+  sales. Federal Reserve Bank of San Francisco, Working Paper 2022-02. \url{https://doi.org/10.24148/wp2022-02}
+\bibitem[Van~der Borght y Pallarès-Barberà(2024)]{vanderborght2024} Van der Borght, R. y Pallarès-Barberà, M.
+  (2024). Greening to shield: The impacts of extreme rainfall on economic activity in Latin American cities.
+  \emph{Global Environmental Change}, 87, 102857. \url{https://doi.org/10.1016/j.gloenvcha.2024.102857}
+\bibitem[Wu et~al.(2021)]{wu2021} Wu, Y., Mooring, T.~A. y Linz, M. (2021). Policy and weather influences on
+  mobility during the early US COVID-19 pandemic. \emph{Proceedings of the National Academy of Sciences}, 118(22),
+  e2018185118. \url{https://doi.org/10.1073/pnas.2018185118}
+\end{thebibliography}
+
+\appendix
+\section{Estadísticas descriptivas}
+
+\begin{table}[!htbp]
+\centering
+\caption{Estadísticas descriptivas de las muestras mensuales. $g$: variación anual de las ventas reales (\%).
+Lluvia: CHIRPS, mm por mes. DE: desviación estándar.}
+\label{tab:descriptivos}
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+Muestra & Unidad & Meses & $g$ media & $g$ DE & Lluvia media & Lluvia DE \\
+\midrule
+A: EMCM & Barranquilla & 72 & 3,04 & 4,10 & 48,8 & 50,2 \\
+2014--2019 & Bogotá & 72 & 1,34 & 4,60 & 63,0 & 32,2 \\
+ & Bucaramanga & 72 & 0,00 & 5,88 & 78,2 & 37,5 \\
+ & Cali & 72 & 3,09 & 3,45 & 108,0 & 55,7 \\
+ & Medellín & 72 & 3,81 & 3,99 & 141,0 & 73,3 \\
+\midrule
+B: EMC & Atlántico & 59 & 6,11 & 9,04 & 65,7 & 68,9 \\
+2020--2026 & Bogotá & 59 & 9,25 & 13,65 & 76,9 & 43,6 \\
+sin pandemia & Antioquia & 59 & 7,12 & 9,83 & 166,3 & 84,6 \\
+ & Valle del Cauca & 59 & 5,48 & 10,32 & 112,9 & 62,1 \\
+ & Santander & 59 & 8,36 & 9,86 & 97,6 & 44,3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Fuentes de datos}
+\begin{itemize}
+\item Normales climatológicas 1991--2020 del IDEAM: WMO Climatological Standard Normals, NOAA NCEI, accesión 0253808
+  v4.4, \url{https://www.ncei.noaa.gov/products/wmo-climate-normals}; estaciones 29045190, 15015050, 14015080,
+  21205791, 27015330, 26075040 y 23195502.
+\item CHIRPS v2 (dominio público): API ClimateSERV, \url{https://climateserv.servirglobal.net}.
+\item NOAA GHCN-Daily: estaciones COM00080028 (Barranquilla), COM00080022, COM00080009, CO000080222, COM00080110,
+  CO000080259, COM00080094.
+\item METAR: Iowa Environmental Mesonet, \url{https://mesonet.agron.iastate.edu}; aeropuertos SKBQ, SKBO, SKCL, SKBG,
+  SKRG, SKMD.
+\item Temperatura, humedad y viento: Open-Meteo, \url{https://open-meteo.com}. Contiene información modificada del
+  Copernicus Climate Change Service (2026); ni la Comisión Europea ni el ECMWF son responsables del uso de esta
+  información.
+\item Fuente: Departamento Administrativo Nacional de Estadística, \url{www.dane.gov.co}. Encuesta Mensual de Comercio
+  al por Menor (EMCM, anexos de diciembre de 2019) y Encuesta Mensual de Comercio (EMC, anexos de septiembre de 2026).
+\item Google LLC, COVID-19 Community Mobility Reports, \url{https://www.google.com/covid19/mobility/}.
+\end{itemize}
+
+\section{Registro de decisiones de especificación}\label{app:registro}
+El diseño general de las ecuaciones~\eqref{eq:mensual} y \eqref{eq:diario} (panel con efectos fijos de unidad y de
+mes, rezagos diarios de uno a siete días y placebo con lluvia futura) se definió en el plan de investigación antes
+de estimar. Los detalles de implementación ($z_{c,t-12}$, agrupamiento de errores, rezagos de Newey-West, definición
+METAR de lluvia fuerte y número de adelantos) se fijaron al construir los datos y no están prerregistrados. Después de
+observar los resultados se añadieron, como análisis de diagnóstico y sin modificar los modelos principales: la
+corrección por pruebas múltiples; las permutaciones; los controles climáticos y de festivos para la asociación en
+Barranquilla; dos diagnósticos del placebo diario. A solicitud de dos revisiones externas se añadieron además: el
+\emph{bootstrap} salvaje por unidad, los errores de Driscoll-Kraay, la especificación sin $z_{c,t-12}$, la exclusión
+de una unidad a la vez, las anomalías acotadas y alternativas, la corrección de muestra pequeña en los errores del
+modelo de una unidad (mensual); la muestra de aguaceros aislados, el análisis por episodios, la fracción recuperada
+con intervalos de Fieller y la corrección por pruebas múltiples en la familia diaria; y la comparación climática con
+las normales oficiales del IDEAM, que reemplazó a una primera comparación basada en CHIRPS. En aquella,
+Barranquilla aparecía como la ciudad de menor lluvia anual (710\,mm); las normales de estación no lo confirman. Para Medellín se añadió la estación de Rionegro como respaldo, por la baja
+cobertura de Olaya Herrera, antes de estimar los modelos por ciudad.
+
+\end{document}

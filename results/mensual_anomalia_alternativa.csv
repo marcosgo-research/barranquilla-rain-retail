@@ -1,0 +1,13 @@
+muestra,medida,variable,coef,ee_mes,p_mes,ee_dk,p_dk,n,sd_variable,coef_por_1sd_muestra,max_abs
+"A ciudades 2014-2019, total",z principal (referencia),z,0.145,0.233,0.534,0.162,0.372,360,0.902,0.131,3.363
+"A ciudades 2014-2019, total",anomalía en mm / DE común a los 12 meses (1991-2020),z_comun,0.049,0.225,0.827,0.17,0.772,360,0.9,0.044,3.265
+"A ciudades 2014-2019, total","anomalía en % de la normal /100, meses con normal >= 30 mm",pct100,0.336,0.666,0.614,0.379,0.375,324,0.329,0.111,0.835
+"A ciudades 2014-2019, total","z, solo mayo-noviembre",z,0.203,0.286,0.477,0.253,0.421,210,0.878,0.178,2.229
+"A ciudades 2014-2019, div47",z principal (referencia),z,0.415,0.158,0.009,0.18,0.021,360,0.902,0.374,3.363
+"A ciudades 2014-2019, div47",anomalía en mm / DE común a los 12 meses (1991-2020),z_comun,0.382,0.163,0.02,0.128,0.003,360,0.9,0.343,3.265
+"A ciudades 2014-2019, div47","anomalía en % de la normal /100, meses con normal >= 30 mm",pct100,1.268,0.451,0.005,0.499,0.011,324,0.329,0.418,0.835
+"A ciudades 2014-2019, div47","z, solo mayo-noviembre",z,0.423,0.21,0.043,0.2,0.034,210,0.878,0.372,2.229
+"B departamentos sin pandemia, total",z principal (referencia),z,-0.06,0.198,0.762,0.228,0.793,295,1.574,-0.094,12.873
+"B departamentos sin pandemia, total",anomalía en mm / DE común a los 12 meses (1991-2020),z_comun,-0.031,0.25,0.901,0.281,0.912,295,1.314,-0.041,5.376
+"B departamentos sin pandemia, total","anomalía en % de la normal /100, meses con normal >= 30 mm",pct100,0.368,0.697,0.598,0.663,0.579,263,0.522,0.192,2.878
+"B departamentos sin pandemia, total","z, solo mayo-noviembre",z,-0.27,0.427,0.527,0.423,0.523,165,1.292,-0.349,5.084

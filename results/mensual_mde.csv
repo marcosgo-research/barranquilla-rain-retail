@@ -1,0 +1,15 @@
+modelo,ee,n,mde_pp_por_1sd
+A_ciudades_2014_2019|principal,0.233,360,0.65
+B_departamentos_sin_pandemia|principal,0.198,295,0.55
+B_departamentos_con_pandemia|principal,0.202,405,0.57
+A_div47|principal,0.158,360,0.44
+A_div45|principal,0.61,360,1.71
+A_personal|principal,0.169,360,0.47
+B_alimentos_no_especializados_471_472|principal,0.149,295,0.42
+B_vestuario_calzado_4771_4772|principal,0.531,295,1.49
+B_hogar_informatica_474_475|principal,0.363,295,1.02
+B_farmacia_tocador_4773|principal,0.315,295,0.88
+B_cultura_entretenimiento_476_4774|principal,0.948,295,2.65
+B_veh_nuevos_4511|principal,0.723,295,2.02
+B_autopartes_motos_4530_4541|principal,0.501,295,1.4
+B_personal|principal,0.132,295,0.37

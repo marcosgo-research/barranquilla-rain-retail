@@ -1,0 +1,31 @@
+serie,tipo,modelo,termino,coef,ee,ic95_inf,ic95_sup,p,n
+A total,panel,g ~ z + z_l12,z,0.145,0.233,-0.312,0.602,0.534,360
+A total,panel,g ~ tmax_z + tmax_z_l12,tmax_z,0.472,0.19,0.099,0.845,0.013,360
+A total,panel,g ~ z + z_l12 + tmax_z + tmax_z_l12 + hr_z + hr_z_l12 + viento_z + viento_z_l12,z,-0.046,0.209,-0.455,0.363,0.825,360
+A total,panel,g ~ z + z_l12 + tmax_z + tmax_z_l12 + hr_z + hr_z_l12 + viento_z + viento_z_l12,tmax_z,0.709,0.204,0.308,1.11,0.001,360
+A total,panel,g ~ z + z_l12 + tmax_z + tmax_z_l12 + hr_z + hr_z_l12 + viento_z + viento_z_l12,hr_z,0.143,0.178,-0.207,0.492,0.424,360
+A total,panel,g ~ z + z_l12 + tmax_z + tmax_z_l12 + hr_z + hr_z_l12 + viento_z + viento_z_l12,viento_z,0.726,0.202,0.33,1.122,0.0,360
+A total,solo_bq,todo,z,0.873,0.481,-0.092,1.838,0.075,72
+A total,solo_bq,todo,tmax_z,0.364,0.37,-0.378,1.107,0.329,72
+A total,solo_bq,todo,hr_z,-0.452,0.351,-1.157,0.253,0.204,72
+A total,solo_bq,todo,viento_z,0.033,0.274,-0.518,0.584,0.905,72
+A div47,panel,g ~ z + z_l12,z,0.415,0.158,0.104,0.725,0.009,360
+A div47,panel,g ~ tmax_z + tmax_z_l12,tmax_z,0.582,0.187,0.215,0.949,0.002,360
+A div47,panel,g ~ z + z_l12 + tmax_z + tmax_z_l12 + hr_z + hr_z_l12 + viento_z + viento_z_l12,z,0.218,0.153,-0.083,0.518,0.155,360
+A div47,panel,g ~ z + z_l12 + tmax_z + tmax_z_l12 + hr_z + hr_z_l12 + viento_z + viento_z_l12,tmax_z,0.71,0.199,0.32,1.1,0.0,360
+A div47,panel,g ~ z + z_l12 + tmax_z + tmax_z_l12 + hr_z + hr_z_l12 + viento_z + viento_z_l12,hr_z,0.247,0.166,-0.079,0.572,0.137,360
+A div47,panel,g ~ z + z_l12 + tmax_z + tmax_z_l12 + hr_z + hr_z_l12 + viento_z + viento_z_l12,viento_z,0.208,0.185,-0.155,0.571,0.262,360
+A div47,solo_bq,todo,z,1.466,0.512,0.437,2.494,0.006,72
+A div47,solo_bq,todo,tmax_z,0.389,0.547,-0.709,1.486,0.48,72
+A div47,solo_bq,todo,hr_z,-0.585,0.323,-1.233,0.063,0.076,72
+A div47,solo_bq,todo,viento_z,0.215,0.418,-0.624,1.055,0.609,72
+B total,panel,g ~ z + z_l12,z,-0.06,0.198,-0.447,0.328,0.762,295
+B total,panel,g ~ tmax_z + tmax_z_l12,tmax_z,-0.58,0.493,-1.545,0.386,0.239,295
+B total,panel,g ~ z + z_l12 + tmax_z + tmax_z_l12 + hr_z + hr_z_l12 + viento_z + viento_z_l12,z,-0.125,0.198,-0.513,0.262,0.526,295
+B total,panel,g ~ z + z_l12 + tmax_z + tmax_z_l12 + hr_z + hr_z_l12 + viento_z + viento_z_l12,tmax_z,-1.068,0.51,-2.067,-0.069,0.036,295
+B total,panel,g ~ z + z_l12 + tmax_z + tmax_z_l12 + hr_z + hr_z_l12 + viento_z + viento_z_l12,hr_z,-0.575,0.236,-1.037,-0.113,0.015,295
+B total,panel,g ~ z + z_l12 + tmax_z + tmax_z_l12 + hr_z + hr_z_l12 + viento_z + viento_z_l12,viento_z,-0.066,0.314,-0.682,0.549,0.832,295
+B total,solo_bq,todo,z,0.093,0.315,-0.545,0.73,0.771,59
+B total,solo_bq,todo,tmax_z,-1.19,0.629,-2.463,0.083,0.066,59
+B total,solo_bq,todo,hr_z,-0.209,0.554,-1.331,0.914,0.709,59
+B total,solo_bq,todo,viento_z,0.774,1.131,-1.516,3.064,0.498,59

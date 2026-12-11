@@ -1,0 +1,11 @@
+Texto, figuras y tablas de resultados (paper/, results/*.csv, results/*.png, results/*.svg y README.md)
+
+Copyright (c) 2026 Marcos Elías Gómez Osorio
+
+Licencia Creative Commons Atribución 4.0 Internacional (CC BY 4.0).
+Texto legal: https://creativecommons.org/licenses/by/4.0/legalcode
+Resumen:     https://creativecommons.org/licenses/by/4.0/deed.es
+
+Los datos procesados (data/processed/) no llevan licencia propia del autor: cada
+archivo conserva los términos de su fuente (ver data/processed/FUENTES.md). El código
+se rige por LICENSE-CODE.

@@ -1,0 +1,16 @@
+muestra,metodo,coef,ee,p,n,mde_2.8ee,t_obs_CR1,p_estricto
+"A ciudades 2014-2019, total",principal: errores agrupados por mes,0.145,0.233,0.534,360,0.653,,
+"A ciudades 2014-2019, total","bootstrap salvaje por unidad (Webb, WCR, B=9999)",0.145,,0.266,360,,1.457,
+"A ciudades 2014-2019, total","bootstrap salvaje por unidad (Rademacher, WCR, 32 enumerados)",0.145,,0.312,360,,1.457,0.25
+"A ciudades 2014-2019, total",Driscoll-Kraay (12 rezagos),0.145,0.162,0.372,360,0.455,,
+"A ciudades 2014-2019, total",sin z_{t-12},0.144,0.234,0.538,360,,,
+"A ciudades 2014-2019, div47",principal: errores agrupados por mes,0.415,0.158,0.009,360,0.444,,
+"A ciudades 2014-2019, div47","bootstrap salvaje por unidad (Webb, WCR, B=9999)",0.415,,0.126,360,,2.685,
+"A ciudades 2014-2019, div47","bootstrap salvaje por unidad (Rademacher, WCR, 32 enumerados)",0.415,,0.125,360,,2.685,0.062
+"A ciudades 2014-2019, div47",Driscoll-Kraay (12 rezagos),0.415,0.18,0.021,360,0.503,,
+"A ciudades 2014-2019, div47",sin z_{t-12},0.414,0.158,0.009,360,,,
+"B departamentos sin pandemia, total",principal: errores agrupados por mes,-0.06,0.198,0.762,295,0.554,,
+"B departamentos sin pandemia, total","bootstrap salvaje por unidad (Webb, WCR, B=9999)",-0.06,,0.684,295,,-0.434,
+"B departamentos sin pandemia, total","bootstrap salvaje por unidad (Rademacher, WCR, 32 enumerados)",-0.06,,0.688,295,,-0.434,0.625
+"B departamentos sin pandemia, total",Driscoll-Kraay (12 rezagos),-0.06,0.228,0.793,295,0.64,,
+"B departamentos sin pandemia, total",sin z_{t-12},-0.055,0.196,0.778,295,,,

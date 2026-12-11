@@ -1,0 +1,9 @@
+ciudad,fuente,desde,hasta,meses_comparados,r_mensual,media_mensual_est,media_mensual_chirps,sesgo_pct,dias_comparados,r_diario,acierto_dia_lluvia_10mm
+Barranquilla,GHCN,1991-01,2019-12,65,0.79,48.0,48.5,1.0,5536,0.2,0.9
+Cartagena,GHCN,1993-04,2019-12,55,0.75,61.0,70.6,16.0,5269,0.36,0.88
+Santa Marta,GHCN,2002-12,2019-10,9,0.68,66.9,87.9,32.0,3695,0.23,0.89
+Bogota,GHCN,1991-01,2019-12,156,0.87,66.3,65.0,-2.0,7691,0.24,0.89
+Medellin,GHCN,2010-09,2019-12,14,0.97,156.3,197.5,26.0,3146,0.28,0.76
+Cali,GHCN,1991-01,2019-12,123,0.77,64.6,112.4,74.0,6170,0.17,0.84
+Bucaramanga,GHCN,1991-02,2019-12,55,0.74,96.2,93.8,-2.0,6350,0.31,0.88
+Barranquilla,IDEAM,2017-02,2026-09,33,-0.05,291.8,54.9,-81.0,2011,0.07,0.83
