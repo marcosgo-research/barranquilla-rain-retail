@@ -3,8 +3,18 @@
     "person_or_org": {
       "type": "personal",
       "family_name": "Gómez Osorio",
-      "given_name": "Marcos Elías"
+      "given_name": "Marcos Elías",
+      "identifiers": [
+        {
+          "scheme": "orcid",
+          "identifier": "0009-0004-7032-290X"
+        }
+      ]
     },
-    "affiliations": [{ "name": "Investigador independiente" }]
+    "affiliations": [
+      {
+        "name": "Investigador independiente"
+      }
+    ]
   }
 ]
