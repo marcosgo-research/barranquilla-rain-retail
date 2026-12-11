@@ -27,3 +27,8 @@ data/raw/*
 data/processed/movilidad_diaria.csv
 data/processed/emc_ciudades.csv
 data/processed/emc_ciudades_trimestral.csv
+
+# Secrets
+.env
+.env.*
+!.env.example
