@@ -89,6 +89,7 @@ uv run --locked python src/analisis_mensual_inferencia.py
 # análisis diario y figuras
 uv run --locked python src/analisis_diario.py
 uv run --locked python src/analisis_diario_sensibilidad.py
+uv run --locked python src/analisis_dias_fuertes_por_mes.py
 uv run --locked python src/figuras_paper.py
 ```
 
@@ -107,6 +108,7 @@ uv run --locked python src/analisis_mensual_canales.py
 uv run --locked python src/analisis_mensual_influencia.py
 uv run --locked python src/analisis_mensual_feriados.py
 uv run --locked python src/analisis_mensual_inferencia.py
+uv run --locked python src/analisis_dias_fuertes_por_mes.py
 uv run --locked python src/figuras_paper.py
 ```
 
